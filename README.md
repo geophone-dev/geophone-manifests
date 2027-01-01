@@ -1,41 +1,44 @@
 # geophone-manifests
 
-Yocto manifest file for geophone project. 
+[repo](https://gerrit.googlesource.com/git-repo) manifest for the Geophone
+Yocto image.
 
-# hardware
+Branch `wrynose`: **Yocto Project 6.0 "Wrynose"** (LTS, supported until April
+2030). Third-party layers are pinned to commits (the same as
+`meta-geophone/kas/base.lock.yml`), so a sync is reproducible. Older branches
+(`main` = poky master of 2023, `dunfell`, `kirkstone`) are no longer maintained.
 
-Currently supported hardware
+The simpler way to build is kas, see
+[meta-geophone](https://github.com/geophone-dev/meta-geophone). This manifest
+gives the same source tree for people who prefer repo.
 
-* Raspberry PI 3 
-* Raspberry PI Zero
+# Hardware
 
-# setup
+* Raspberry Pi 4 (raspberrypi4-64), Raspberry Pi 5 (raspberrypi5)
+* Raspberry Pi 3 (raspberrypi3, 32-bit)
 
-    ➜  repo init -u git@github.com:zuckerman-dev/geophone-manifests.git -b main
-    ➜  repo sync
+# Setup
 
-# build
+    repo init -u https://github.com/geophone-dev/geophone-manifests -b wrynose
+    repo sync
 
+# Build
 
-Init bitbake environment.
+    TEMPLATECONF=$PWD/layers/meta-geophone/conf/templates/geophone \
+        source layers/openembedded-core/oe-init-build-env build
+    # edit MACHINE in conf/local.conf if needed (default raspberrypi4-64)
+    bitbake geophone-image
 
-    ➜  source geophone/oe-init-build-env build
+SDK:
 
-Copy default configuration to the build directory
+    bitbake geophone-image -c populate_sdk
 
-    ➜  cp ../geophone/meta-geophone/conf/local.conf.sample conf/local.conf
-    ➜  cp ../geophone/meta-geophone/conf/bblayers.conf.sample conf/bblayers.conf
+# Updating the pinned commits
 
-To build the main image
-
-    ➜  bitbake geophone-image
-
-## build SDK
-
-To build SDK for `geophone-image`
-
-    ➜  bitbake geophone-image -c populate_sdk
+Update `meta-geophone/kas/base.lock.yml` with `kas lock kas/base.yml`, then copy
+the commits into `default.xml`.
 
 # repo tool
 
-    ➜  curl https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo
+    curl https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo
+    chmod +x ~/bin/repo

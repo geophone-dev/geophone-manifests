@@ -1,28 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Geophone Yocto sources, Yocto Project 6.0 "Wrynose" (LTS, until April 2030).
+  Third-party layers are pinned to the same commits as
+  meta-geophone/kas/base.lock.yml; meta-geophone follows its wrynose branch.
+  Since 6.0 there is no combined "poky" repository.
+-->
 <manifest>
 
-  <!-- remotes -->
+  <remote name="oe"       fetch="https://github.com/openembedded" />
+  <remote name="yocto"    fetch="https://github.com/yoctoproject" />
+  <remote name="rpi"      fetch="https://github.com/agherzan" />
+  <remote name="sbabic"   fetch="https://github.com/sbabic" />
+  <remote name="geophone" fetch="https://github.com/geophone-dev" />
 
-  <remote name="yocto" fetch="https://git.yoctoproject.org" />
-  <remote name="oe" fetch="https://git.openembedded.org" />
-  <remote name="clang" fetch="https://github.com/kraj" />
-  <remote name="zdev" fetch="https://github.com/zuckerman-dev" />
-  <remote name="sbabic" fetch="https://github.com/sbabic" />
-  <remote name="ros" fetch="https://github.com/ros/" />
-  
-
-  <!-- List all the repositories you want to fetch -->
-  <!-- "name": git repository's name on hosting server
-       "remote": the remote host from above (if not the default)
-       "revision": commitish to checkout (if not the default)
-       "path": directory where git repository gets cloned/synced -->
-
-  <project name="poky" revision="refs/heads/master" path="geophone" remote="yocto" />
-  <project name="meta-raspberrypi" revision="refs/heads/master"  remote="yocto" path="geophone/meta-raspberrypi" />
-  <project name="meta-openembedded" revision="refs/heads/master"  remote="oe" path="geophone/meta-openembedded" />
-  <project name="meta-clang" revision="refs/heads/master"  remote="clang" path="geophone/meta-clang" />
-  <project name="meta-geophone" revision="refs/heads/main"  remote="zdev" path="geophone/meta-geophone" />
-  <project name="meta-swupdate" revision="refs/heads/master" remote="sbabic" path="geophone/meta-swupdate" />
-  <project name="meta-ros" revision="refs/heads/master" remote="ros" path="geophone/meta-ros" />
+  <project remote="oe"       name="bitbake"            path="layers/bitbake"            revision="6e260eb6ab1631607ea414d9ff8ede1155faa5d9" upstream="2.18" />
+  <project remote="oe"       name="openembedded-core"  path="layers/openembedded-core"  revision="85c7220a16f59fa95e741509a02da084691b2e51" upstream="wrynose" />
+  <project remote="yocto"    name="meta-yocto"         path="layers/meta-yocto"         revision="e941c69844c28fc40c4f149251f7281207525abe" upstream="wrynose" />
+  <project remote="oe"       name="meta-openembedded"  path="layers/meta-openembedded"  revision="bb4179b4cd0fb7ad7774db3c3cf3e1faac2ce915" upstream="wrynose" />
+  <project remote="sbabic"   name="meta-swupdate"      path="layers/meta-swupdate"      revision="9433ef39ab7e14d475a65c0847dc55ae7ee59256" upstream="wrynose" />
+  <project remote="rpi"      name="meta-raspberrypi"   path="layers/meta-raspberrypi"   revision="e1c517aca7ad40524a055094720911147be93ebc" upstream="wrynose" />
+  <project remote="geophone" name="meta-geophone"      path="layers/meta-geophone"      revision="refs/heads/wrynose" />
 
 </manifest>
